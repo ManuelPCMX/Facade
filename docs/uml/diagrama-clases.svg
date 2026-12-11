@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1180" viewBox="0 0 1500 1180">
+  <!-- Diagrama de clases UML del patrón Facade (Iniciar la película en el cine en casa de la posada) -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .ley{font-size:12px;fill:#fff;opacity:.9;text-anchor:end}
+      .nom{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+      .est{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .m{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#1f2937}
+      .b{font-weight:700}
+      .etq{font-size:12.5px;font-weight:600;fill:#374151}
+      .ct{font-size:16px;font-weight:700;fill:#1f2937}
+      .cx{font-size:13px;fill:#4b5563}
+      .ico{font-size:30px;text-anchor:middle}
+      .pq{font-size:13px;font-weight:700;fill:#312E81}
+    </style>
+    <marker id="realizacion" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L19,10 L1,19 Z" fill="#fff" stroke="#374151" stroke-width="1.6"/></marker>
+    <marker id="flecha" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#374151" stroke-width="2.2"/></marker>
+    <marker id="flechaCrea" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B45309" stroke-width="2.2"/></marker>
+    <marker id="rombo" viewBox="0 0 24 14" refX="1" refY="7" markerWidth="22" markerHeight="13" orient="auto"><path d="M1,7 L12,1 L23,7 L12,13 Z" fill="#fff" stroke="#374151" stroke-width="1.6"/></marker>
+    <marker id="romboLleno" viewBox="0 0 24 14" refX="1" refY="7" markerWidth="22" markerHeight="13" orient="auto"><path d="M1,7 L12,1 L23,7 L12,13 Z" fill="#374151" stroke="#374151" stroke-width="1.6"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="1500" height="1180" fill="#EEF2FF"/>
+  <rect width="1500" height="84" fill="#4F46E5"/>
+  <text x="36" y="44" class="h1">🎬 Facade · Diagrama de clases</text>
+  <text x="38" y="70" class="h2">Caso de uso: el cliente llama a iniciarPelicula() y la fachada coordina luces, video, audio y reproductor en orden</text>
+  <text x="1470" y="34" class="ley">−  privado   +  público   subrayado = static</text>
+  <text x="1470" y="52" class="ley">──&gt; asociación (la fachada guarda cada subsistema)</text>
+  <text x="1470" y="70" class="ley">┄&gt; dependencia («usa»)</text>
+  <rect x="14" y="690" width="1472" height="320" rx="14" fill="#fff" fill-opacity=".55" stroke="#A5B4FC" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="28" y="712" class="pq">📦 subsistemas</text>
+  <path d="M750 242 L750 300" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <path d="M470 576 L470 640 L220 640 L220 730" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M640 576 L640 665 L456 665 L456 730" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M750 576 L750 730" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M1030 576 L1030 655 L1044 655 L1044 730" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M1182 800 L1200 800" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <g transform="translate(560 110)" filter="url(#sombra)">
+    <rect width="380" height="132" rx="10" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H370 a10 10 0 0 1 10 10 V46 Z" fill="#6B7280"/>
+    <text x="190" y="19" class="est">«cliente» 🎮</text>
+    <text x="190" y="38" class="nom">DemostracionFachada</text>
+    <text x="14" y="76" class="m" text-decoration="underline">+ PELICULA: String</text>
+    <line x1="0" y1="88" x2="380" y2="88" stroke="#6B7280" stroke-width="1.5"/>
+    <text x="14" y="114" class="m" text-decoration="underline">+ ejecutar(): void</text>
+  </g>
+  <g transform="translate(420 300)" filter="url(#sombra)">
+    <rect width="660" height="276" rx="10" fill="#fff" stroke="#4F46E5" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H650 a10 10 0 0 1 10 10 V46 Z" fill="#4F46E5"/>
+    <text x="330" y="19" class="est">«fachada» 🎬</text>
+    <text x="330" y="38" class="nom">FachadaCineEnCasa</text>
+    <text x="14" y="76" class="m">− luces: SistemaDeLuces</text>
+    <text x="14" y="96" class="m">− proyector: Proyector</text>
+    <text x="14" y="116" class="m">− audio: SistemaDeAudio</text>
+    <text x="14" y="136" class="m">− reproductor: ReproductorDePeliculas</text>
+    <text x="14" y="156" class="m" text-decoration="underline">+ LUZ_DE_PELICULA: int = 10</text>
+    <text x="14" y="176" class="m" text-decoration="underline">+ VOLUMEN_DE_PELICULA: int = 35</text>
+    <line x1="0" y1="188" x2="660" y2="188" stroke="#4F46E5" stroke-width="1.5"/>
+    <text x="14" y="214" class="m">+ FachadaCineEnCasa(luces, proyector, audio, reproductor)</text>
+    <rect x="6" y="220" width="648" height="22" rx="5" fill="#E0E7FF"/>
+    <text x="14" y="236" class="m b" style="fill:#312E81">+ iniciarPelicula(titulo: String): String</text>
+    <rect x="6" y="242" width="648" height="22" rx="5" fill="#E0E7FF"/>
+    <text x="14" y="258" class="m b" style="fill:#312E81">+ terminarPelicula(): String</text>
+  </g>
+  <g transform="translate(30 320)" filter="url(#sombra)">
+    <rect width="360" height="182" rx="10" fill="#fff" stroke="#D97706" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H350 a10 10 0 0 1 10 10 V46 Z" fill="#D97706"/>
+    <text x="180" y="19" class="est">«nota» orden de iniciarPelicula()</text>
+    <text x="180" y="38" class="nom">luces → video → audio → reproductor</text>
+    <text x="14" y="76" class="m">1.    luces.atenuar(10)</text>
+    <text x="14" y="96" class="m">2-4.  proyector: encender, entrada, formato</text>
+    <text x="14" y="116" class="m">5-7.  audio: encender, modo, volumen</text>
+    <text x="14" y="136" class="m">8-10. reproductor: encender, cargar,</text>
+    <text x="14" y="156" class="m">      reproducir</text>
+  </g>
+  <g transform="translate(1110 320)" filter="url(#sombra)">
+    <rect width="365" height="162" rx="10" fill="#fff" stroke="#DC2626" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H355 a10 10 0 0 1 10 10 V46 Z" fill="#DC2626"/>
+    <text x="182.5" y="19" class="est">«nota» lo que NO hace la fachada</text>
+    <text x="182.5" y="38" class="nom">solo coordina y delega</text>
+    <text x="14" y="76" class="m">✗ no atenúa ni mezcla audio por sí misma</text>
+    <text x="14" y="96" class="m">✗ no reemplaza a los subsistemas</text>
+    <text x="14" y="116" class="m">✗ no acumula reglas de otros dominios</text>
+    <text x="14" y="136" class="m">✗ no impide usar un subsistema directo</text>
+  </g>
+  <g transform="translate(24 730)" filter="url(#sombra)">
+    <rect width="276" height="176" rx="10" fill="#fff" stroke="#CA8A04" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H266 a10 10 0 0 1 10 10 V46 Z" fill="#CA8A04"/>
+    <text x="138" y="19" class="est">«subsistema» luces 💡</text>
+    <text x="138" y="38" class="nom">SistemaDeLuces</text>
+    <text x="14" y="76" class="m">− intensidad: int</text>
+    <line x1="0" y1="88" x2="276" y2="88" stroke="#CA8A04" stroke-width="1.5"/>
+    <text x="14" y="114" class="m">+ atenuar(porcentaje): void</text>
+    <text x="14" y="136" class="m">+ encender(): void</text>
+    <text x="14" y="158" class="m">+ obtenerIntensidad(): int</text>
+  </g>
+  <g transform="translate(318 730)" filter="url(#sombra)">
+    <rect width="276" height="218" rx="10" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H266 a10 10 0 0 1 10 10 V46 Z" fill="#2563EB"/>
+    <text x="138" y="19" class="est">«subsistema» video 📽️</text>
+    <text x="138" y="38" class="nom">Proyector</text>
+    <text x="14" y="76" class="m">− encendido: boolean</text>
+    <text x="14" y="96" class="m">− entrada: String</text>
+    <line x1="0" y1="108" x2="276" y2="108" stroke="#2563EB" stroke-width="1.5"/>
+    <text x="14" y="134" class="m">+ encender(): void</text>
+    <text x="14" y="156" class="m">+ seleccionarEntrada(e): void</text>
+    <text x="14" y="178" class="m">+ ajustarFormato(f): void</text>
+    <text x="14" y="200" class="m">+ apagar(): void</text>
+  </g>
+  <g transform="translate(612 730)" filter="url(#sombra)">
+    <rect width="276" height="218" rx="10" fill="#fff" stroke="#16A34A" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H266 a10 10 0 0 1 10 10 V46 Z" fill="#16A34A"/>
+    <text x="138" y="19" class="est">«subsistema» audio 🔊</text>
+    <text x="138" y="38" class="nom">SistemaDeAudio</text>
+    <text x="14" y="76" class="m">− encendido: boolean</text>
+    <text x="14" y="96" class="m">− volumen: int</text>
+    <line x1="0" y1="108" x2="276" y2="108" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="14" y="134" class="m">+ encender(): void</text>
+    <text x="14" y="156" class="m">+ seleccionarModo(modo): void</text>
+    <text x="14" y="178" class="m">+ ajustarVolumen(v): void</text>
+    <text x="14" y="200" class="m">+ apagar(): void</text>
+  </g>
+  <g transform="translate(906 730)" filter="url(#sombra)">
+    <rect width="276" height="260" rx="10" fill="#fff" stroke="#9333EA" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H266 a10 10 0 0 1 10 10 V46 Z" fill="#9333EA"/>
+    <text x="138" y="19" class="est">«subsistema» reproductor 🎞️</text>
+    <text x="138" y="38" class="nom">ReproductorDePeliculas</text>
+    <text x="14" y="76" class="m">− encendido: boolean</text>
+    <text x="14" y="96" class="m">− pelicula: String</text>
+    <text x="14" y="116" class="m">− reproduciendo: boolean</text>
+    <line x1="0" y1="128" x2="276" y2="128" stroke="#9333EA" stroke-width="1.5"/>
+    <text x="14" y="154" class="m">+ encender(): void</text>
+    <text x="14" y="176" class="m">+ cargar(titulo): void</text>
+    <text x="14" y="198" class="m">+ reproducir(): void</text>
+    <text x="14" y="220" class="m">+ detener(): void</text>
+    <text x="14" y="242" class="m">+ apagar(): void</text>
+  </g>
+  <g transform="translate(1200 730)" filter="url(#sombra)">
+    <rect width="276" height="176" rx="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H266 a10 10 0 0 1 10 10 V46 Z" fill="#475569"/>
+    <text x="138" y="19" class="est">«apoyo» bitácora 📋</text>
+    <text x="138" y="38" class="nom">RegistroDeAcciones</text>
+    <text x="14" y="76" class="m">− acciones: List&lt;String&gt;</text>
+    <line x1="0" y1="88" x2="276" y2="88" stroke="#475569" stroke-width="1.5"/>
+    <text x="14" y="114" class="m">+ registrar(subsistema, accion)</text>
+    <text x="14" y="136" class="m">+ obtenerAcciones(): List&lt;…&gt;</text>
+    <text x="14" y="158" class="m">+ limpiar(): void</text>
+  </g>
+  <text x="760" y="285" class="etq" text-anchor="start">«usa» solo la fachada: 1 llamada</text>
+  <text x="340" y="633" class="etq" text-anchor="middle">luces 1</text>
+  <text x="560" y="680" class="etq" text-anchor="middle">proyector 1</text>
+  <text x="760" y="680" class="etq" text-anchor="start">audio 1</text>
+  <text x="1120" y="648" class="etq" text-anchor="middle">reproductor 1</text>
+  <text x="1191" y="722" class="etq" text-anchor="middle">«usa»</text>
+  <g transform="translate(30 1040)"><rect width="463.33" height="110" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#E0E7FF"/><text x="44" y="65" class="ico">🎬</text><text x="86" y="46" class="ct">Una interfaz simple</text><text x="86" y="68" class="cx">El cliente llama a iniciarPelicula(titulo)</text><text x="86" y="86" class="cx">en vez de 10 llamadas a 4 objetos.</text></g>
+  <g transform="translate(518.33 1040)"><rect width="463.33" height="110" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#E0E7FF"/><text x="44" y="65" class="ico">🔢</text><text x="86" y="46" class="ct">Orden correcto garantizado</text><text x="86" y="68" class="cx">Luces → video → audio → reproductor;</text><text x="86" y="86" class="cx">terminarPelicula() lo hace al revés.</text></g>
+  <g transform="translate(1006.67 1040)"><rect width="463.33" height="110" rx="14" fill="#fff" stroke="#A5B4FC" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#E0E7FF"/><text x="44" y="65" class="ico">🧩</text><text x="86" y="46" class="ct">Subsistemas intactos</text><text x="86" y="68" class="cx">Cada uno conserva su responsabilidad y</text><text x="86" y="86" class="cx">sigue disponible para usos avanzados.</text></g>
+</svg>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1384" viewBox="0 0 1400 1384">
+  <!-- Diagrama de secuencia UML del patrón Facade: Iniciar la película -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .pn{font-size:14.5px;font-weight:700;fill:#fff;text-anchor:middle}
+      .pe{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .msg{font-family:Consolas,'Courier New',monospace;font-size:13.5px;fill:#1f2937;text-anchor:middle}
+      .ret{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#6B7280;text-anchor:middle;font-style:italic}
+      .num{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}
+      .nota{font-size:13px;fill:#78350F}
+      .marco{font-size:13px;font-weight:700;fill:#312E81}
+    </style>
+    <marker id="llamada" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#1f2937"/></marker>
+    <marker id="llamadaClave" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#4F46E5"/></marker>
+    <marker id="retorno" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#6B7280" stroke-width="2.2"/></marker>
+    <marker id="crear" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#1f2937" stroke-width="2.2"/></marker>
+    <marker id="error" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B91C1C" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="1400" height="1384" fill="#EEF2FF"/>
+  <rect width="1400" height="84" fill="#4F46E5"/>
+  <text x="36" y="44" class="h1">🎬 Facade · Diagrama de secuencia</text>
+  <text x="38" y="70" class="h2">Flujo: una sola llamada del cliente; la fachada coordina los cuatro subsistemas en el orden correcto</text>
+  <g stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="6 6">
+    <line x1="110" y1="164" x2="110" y2="1354"/>
+    <line x1="350" y1="164" x2="350" y2="1354"/>
+    <line x1="600" y1="164" x2="600" y2="1354"/>
+    <line x1="830" y1="164" x2="830" y2="1354"/>
+    <line x1="1060" y1="164" x2="1060" y2="1354"/>
+    <line x1="1290" y1="164" x2="1290" y2="1354"/>
+  </g>
+  <rect x="10" y="100" width="200" height="64" rx="12" fill="#6B7280" filter="url(#sombra)"/>
+  <text x="110" y="124" class="pe">🎮 cliente</text><text x="110" y="148" class="pn">: DemostracionFachada</text>
+  <rect x="240" y="100" width="220" height="64" rx="12" fill="#4F46E5" filter="url(#sombra)"/>
+  <text x="350" y="124" class="pe">🎬 fachada</text><text x="350" y="148" class="pn">cine : FachadaCineEnCasa</text>
+  <rect x="500" y="100" width="200" height="64" rx="12" fill="#CA8A04" filter="url(#sombra)"/>
+  <text x="600" y="124" class="pe">💡 subsistema</text><text x="600" y="148" class="pn">luces : SistemaDeLuces</text>
+  <rect x="730" y="100" width="200" height="64" rx="12" fill="#2563EB" filter="url(#sombra)"/>
+  <text x="830" y="124" class="pe">📽️ subsistema</text><text x="830" y="148" class="pn">proyector : Proyector</text>
+  <rect x="955" y="100" width="210" height="64" rx="12" fill="#16A34A" filter="url(#sombra)"/>
+  <text x="1060" y="124" class="pe">🔊 subsistema</text><text x="1060" y="148" class="pn">audio : SistemaDeAudio</text>
+  <rect x="1190" y="100" width="200" height="64" rx="12" fill="#9333EA" filter="url(#sombra)"/>
+  <text x="1290" y="124" class="pe">🎞️ subsistema</text><text x="1290" y="148" class="pn">rep : Reproductor…</text>
+  <line x1="118" y1="210" x2="342" y2="210" stroke="#4F46E5" stroke-width="2.6" marker-end="url(#llamadaClave)"/>
+  <circle cx="132" cy="198" r="11" fill="#4F46E5"/><text x="132" y="202" class="num">1</text>
+  <text x="150" y="200" class="msg" text-anchor="start" style="text-anchor:start;fill:#312E81;font-weight:700;">iniciarPelicula("La leyenda…")</text>
+  <text x="230" y="227" class="ret" style="font-size:12px;">la única llamada del cliente</text>
+  <line x1="358" y1="270" x2="592" y2="270" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="258" r="11" fill="#4F46E5"/><text x="372" y="262" class="num">2</text>
+  <text x="390" y="260" class="msg" text-anchor="start" style="text-anchor:start">atenuar(10)</text>
+  <line x1="358" y1="330" x2="822" y2="330" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="318" r="11" fill="#4F46E5"/><text x="372" y="322" class="num">3</text>
+  <text x="390" y="320" class="msg" text-anchor="start" style="text-anchor:start">encender()</text>
+  <line x1="358" y1="390" x2="822" y2="390" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="378" r="11" fill="#4F46E5"/><text x="372" y="382" class="num">4</text>
+  <text x="390" y="380" class="msg" text-anchor="start" style="text-anchor:start">seleccionarEntrada("HDMI 1")</text>
+  <line x1="358" y1="450" x2="822" y2="450" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="438" r="11" fill="#4F46E5"/><text x="372" y="442" class="num">5</text>
+  <text x="390" y="440" class="msg" text-anchor="start" style="text-anchor:start">ajustarFormato("panorámico 21:9")</text>
+  <line x1="358" y1="510" x2="1052" y2="510" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="498" r="11" fill="#4F46E5"/><text x="372" y="502" class="num">6</text>
+  <text x="390" y="500" class="msg" text-anchor="start" style="text-anchor:start">encender()</text>
+  <line x1="358" y1="570" x2="1052" y2="570" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="558" r="11" fill="#4F46E5"/><text x="372" y="562" class="num">7</text>
+  <text x="390" y="560" class="msg" text-anchor="start" style="text-anchor:start">seleccionarModo("envolvente 5.1")</text>
+  <line x1="358" y1="630" x2="1052" y2="630" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="618" r="11" fill="#4F46E5"/><text x="372" y="622" class="num">8</text>
+  <text x="390" y="620" class="msg" text-anchor="start" style="text-anchor:start">ajustarVolumen(35)</text>
+  <line x1="358" y1="690" x2="1282" y2="690" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="678" r="11" fill="#4F46E5"/><text x="372" y="682" class="num">9</text>
+  <text x="390" y="680" class="msg" text-anchor="start" style="text-anchor:start">encender()</text>
+  <line x1="358" y1="750" x2="1282" y2="750" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="738" r="11" fill="#4F46E5"/><text x="372" y="742" class="num">10</text>
+  <text x="390" y="740" class="msg" text-anchor="start" style="text-anchor:start">cargar("La leyenda…")</text>
+  <line x1="358" y1="810" x2="1282" y2="810" stroke="#4F46E5" stroke-width="2.6" marker-end="url(#llamadaClave)"/>
+  <circle cx="372" cy="798" r="11" fill="#4F46E5"/><text x="372" y="802" class="num">11</text>
+  <text x="390" y="800" class="msg" text-anchor="start" style="text-anchor:start;fill:#312E81;font-weight:700;">reproducir()</text>
+  <line x1="342" y1="870" x2="118" y2="870" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <text x="230" y="860" class="ret">"Reproduciendo «…» · luces al 10 % · audio 5.1"</text>
+  <rect x="60" y="888" width="1280" height="56" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="74" y="911" class="nota">Cada subsistema exige su propio orden (no se reproduce sin cargar, no se ajusta el volumen apagado).</text>
+  <text x="74" y="930" class="nota">La fachada conoce ese orden; el cliente no. Terminar también es una sola llamada:</text>
+  <line x1="118" y1="1004" x2="342" y2="1004" stroke="#4F46E5" stroke-width="2.6" marker-end="url(#llamadaClave)"/>
+  <circle cx="132" cy="992" r="11" fill="#4F46E5"/><text x="132" y="996" class="num">12</text>
+  <text x="150" y="994" class="msg" text-anchor="start" style="text-anchor:start;fill:#312E81;font-weight:700;">terminarPelicula()</text>
+  <line x1="358" y1="1064" x2="1282" y2="1064" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="1052" r="11" fill="#4F46E5"/><text x="372" y="1056" class="num">13</text>
+  <text x="390" y="1054" class="msg" text-anchor="start" style="text-anchor:start">detener(); apagar()</text>
+  <line x1="358" y1="1124" x2="1052" y2="1124" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="1112" r="11" fill="#4F46E5"/><text x="372" y="1116" class="num">14</text>
+  <text x="390" y="1114" class="msg" text-anchor="start" style="text-anchor:start">apagar()</text>
+  <line x1="358" y1="1184" x2="822" y2="1184" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="1172" r="11" fill="#4F46E5"/><text x="372" y="1176" class="num">15</text>
+  <text x="390" y="1174" class="msg" text-anchor="start" style="text-anchor:start">apagar()</text>
+  <line x1="358" y1="1244" x2="592" y2="1244" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="372" cy="1232" r="11" fill="#4F46E5"/><text x="372" y="1236" class="num">16</text>
+  <text x="390" y="1234" class="msg" text-anchor="start" style="text-anchor:start">encender()</text>
+  <line x1="342" y1="1304" x2="118" y2="1304" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <text x="230" y="1294" class="ret">"Película terminada · luces al 100 %"</text>
+</svg>
